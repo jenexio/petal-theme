@@ -92,3 +92,10 @@ textarea.input { border-radius: var(--radius); }
   .pb *, .pb__petal, .ps * { transition: none !important; animation: none !important; }
   .pb__word, .pb__img, .pb__blob, .pb__price, .pb__body, .pb__cta { opacity: 1 !important; filter: none !important; transform: none !important; }
 }
+
+/* Product page: one big picture on a pastel circle, words centred under it. */
+.product[data-layout="centered"] .product__main { background: radial-gradient(circle at 50% 52%, var(--c-surface) 0 38%, transparent 38.3%), var(--c-bg); }
+.product[data-layout="centered"] .product__main img { padding: 6%; }
+.product__price { justify-content: center; }
+.product__promises { border-radius: 999px; grid-auto-flow: column; justify-content: center; gap: 1.5rem; padding-inline: 1.75rem; }
+@media (max-width: 989px) { .product__promises { border-radius: var(--radius); grid-auto-flow: row; justify-content: start; } }

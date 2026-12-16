@@ -1,40 +1,90 @@
-# Petal
+<h1 align="center">Petal</h1>
 
-Powder rose with soft blobs: a slider that blooms out of a blur, products standing on pastel circles and curved bands. For beauty, skincare, perfume and gifts.
+<p align="center"><em>Powder rose with soft blobs: a slider that blooms out of a blur, products standing on pastel circles and curved bands. For beauty, skincare, perfume and gifts.</em></p>
 
-![Petal on a computer](.github/screens/desktop.png)
+<p align="center">
+  <a href="https://github.com/jenexio/petal-theme/releases/latest/download/petal-theme-1.1.0.zip"><img alt="Download" src="https://img.shields.io/badge/download-petal--theme--1.1.0.zip-b9506f?style=flat-square"></a>
+  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-3a2730?style=flat-square">
+  <img alt="Languages" src="https://img.shields.io/badge/languages-FR%20%C2%B7%20EN%20%C2%B7%20AR-3a2730?style=flat-square">
+  <img alt="Licence" src="https://img.shields.io/badge/licence-MIT-3a2730?style=flat-square">
+</p>
 
-| Phone | Arabic |
+![Petal: home page on a computer](.github/screens/desktop.png)
+
+| Phone | Arabic | Product page |
+|:---:|:---:|:---:|
+| <img src=".github/screens/phone.png" width="250" alt="Petal on a phone"> | <img src=".github/screens/arabic.png" width="250" alt="Petal in Arabic on a phone"> | <img src=".github/screens/product.png" width="380" alt="Petal: product page"> |
+
+A theme for [Jenexio](https://jenexio.com) stores, written in Liquid. It works without theme JavaScript:
+sliders, menus, gallery, zoom and cart run on the platform's built-in behaviour.
+
+## At a glance
+
+| | |
 |---|---|
-| <img src=".github/screens/phone.png" width="300" alt="Petal on a phone"> | <img src=".github/screens/arabic.png" width="520" alt="Petal in Arabic"> |
+| **Made for** | Beauty, skincare, perfume, jewellery and gifts. |
+| **Colours** | <img alt="background #fcf6f3" title="background #fcf6f3" src="https://img.shields.io/badge/background-%23fcf6f3-fcf6f3?style=flat-square"> <img alt="surface #f6e6e1" title="surface #f6e6e1" src="https://img.shields.io/badge/surface-%23f6e6e1-f6e6e1?style=flat-square"> <img alt="text #3a2730" title="text #3a2730" src="https://img.shields.io/badge/text-%233a2730-3a2730?style=flat-square"> <img alt="accent #b9506f" title="accent #b9506f" src="https://img.shields.io/badge/accent-%23b9506f-b9506f?style=flat-square"> |
+| **Fonts** | DM Serif Display and Figtree · Arabic: El Messiri and Almarai |
+| **Corners** | 8 px |
+| **Product page** | One big picture: one large picture on top and the words centred below |
 
-A theme for [Jenexio](https://jenexio.com) stores, written in Liquid.
+## Home page
 
-**Made for:** beauty, skincare, perfume, jewellery and gifts.
-**Fonts:** DM Serif and Figtree (Arabic: El Messiri and Almarai)
+In this order; each one can be moved, hidden or removed in « Personnaliser »:
 
-## What is inside
+| Section | What it does |
+|---|---|
+| **Bloom slider** | Each slide blooms out of a blur, word by word, over a soft moving shape, with a price sticker. |
+| **Pastel shelf** | Products standing whole on pastel circles. |
+| **Reviews** | Customer reviews (Marketing → Testimonials); hidden while there are none. |
+| **Promises** | Delivery, payment, returns: short promises with icons. |
+| **Newsletter** | E-mail sign-up, checked in the browser and on the server. |
 
-- Its own slider, fed by the store's slides (Marketing → Slides) and topped up with its newest products. Pictures are always shown whole.
-- Home page: slider that blooms out of a blur, products on pastel circles, reviews, promises, newsletter.
-- Product page with gallery and zoom, option swatches, quantity, « Buy now » and « Order on WhatsApp ».
-- Category, search, cart, about, contact and « page not found » pages.
-- Contact and newsletter forms checked in the browser before sending and again on the server; each field shows its own message.
-- French, English and Arabic, with the layout mirrored for Arabic.
-- Every colour, font, corner and card style can be changed in « Personnaliser ».
-- Works without theme JavaScript: sliders, menus, gallery and cart use the platform's built-in behaviour.
+The slider takes the store's slides (Marketing → Slides). When there are fewer slides than its setting
+« Fill up to this many slides with the newest products », it adds the newest products, so it is never empty. Product pictures are always shown whole, never cut by a shape.
+
+## Every other page
+
+- **Product:** one large picture on top and the words centred below; gallery with zoom, option swatches, price per option, quantity, « Buy now » and « Order on WhatsApp ».
+- **Category, search and cart:** product grid, result count, quantities and totals worked out by the server.
+- **About, contact and « page not found ».**
+- **Forms:** contact and newsletter are checked in the browser before sending and again on the server; each field shows its own message.
+- **Languages:** French, English and Arabic, the whole layout mirrored for Arabic.
 
 ## Install
 
-1. Download `petal-theme-1.0.0.zip` from the [latest release](../../releases/latest).
+1. Download [`petal-theme-1.1.0.zip`](https://github.com/jenexio/petal-theme/releases/latest/download/petal-theme-1.1.0.zip).
 2. In Jenexio: **Online store → Themes → Add a theme → Import a zip**.
-3. Open **Personnaliser** to set your colours and sections, then **Publish**.
+3. Open **Personnaliser** to set the colours, fonts and sections, then **Publish**.
 
 ## Change the code
 
-The files at the root of this repository are the theme. Edit them, zip the folders
-(`assets`, `blocks`, `config`, `layout`, `locales`, `sections`, `snippets`, `templates`)
-and import the zip again, or edit in Jenexio's code editor.
+The files at the root of this repository are the theme:
+
+```
+assets/      base.css (shared by the Jenexio themes) and theme.css (Petal's own look)
+config/      settings and their default values
+layout/      the page frame
+locales/     words in French, English and Arabic
+sections/    one file per section; Petal's own ones start with « petal- »
+snippets/    small parts used by the sections
+templates/   which sections each page shows
+```
+
+Edit them in Jenexio's code editor, or here, then zip these folders and import the zip again.
+
+## Changes
+
+**1.1.0**
+
+- Its own product page layout.
+- Product pictures shown whole everywhere (cards, product page, cart).
+- Arabic on phones: the page no longer gets wider than the screen.
+- Clearer README with every section explained.
+
+**1.0.0**
+
+- First version.
 
 ## Licence
 
