@@ -1,0 +1,56 @@
+{
+  "sections": {
+    "hero": {
+      "type": "petal-bloom",
+      "settings": {
+        "speed": 6,
+        "autoplay": true,
+        "curve": true
+      }
+    },
+    "new": {
+      "type": "petal-shelf",
+      "settings": {
+        "pick": "new",
+        "limit": 8,
+        "columns": 4,
+        "scheme": "base"
+      }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "settings": {
+        "scheme": "surface"
+      }
+    },
+    "deals": {
+      "type": "petal-shelf",
+      "settings": {
+        "pick": "sale",
+        "limit": 4,
+        "columns": 4,
+        "scheme": "surface"
+      }
+    },
+    "promises": {
+      "type": "highlights",
+      "settings": {
+        "scheme": "surface"
+      }
+    },
+    "news": {
+      "type": "newsletter",
+      "settings": {
+        "scheme": "base"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "new",
+    "reviews",
+    "deals",
+    "promises",
+    "news"
+  ]
+}

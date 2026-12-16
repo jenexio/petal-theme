@@ -1,0 +1,96 @@
+{%- comment -%}
+  Petal's slider, centred. A soft blob slowly changes shape behind the picture; on each slide the
+  picture opens up from a little smaller with a light blur, and the title's words appear one
+  after the other out of a soft blur (whole words, so Arabic letters stay joined). Small round thumbnails of the other slides sit under it and jump to them.
+  Pictures are always shown whole. Slides are the store's own (Marketing → Sliders) topped up
+  with the newest products; without the platform script the first slide stays.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign slides = s.items
+  if slides.size < s.fill
+    assign need = s.fill | minus: slides.size
+    assign extra = collections['all'].products | where: 'featured_image' | slice: 0, need
+    assign slides = slides | concat: extra
+  endif
+  assign count = slides.size
+-%}
+<section class="pb" aria-roledescription="carousel" aria-label="{{ 'slideshow.label' | t }}">
+  <span class="pb__petal pb__petal--1" aria-hidden="true"></span>
+  <span class="pb__petal pb__petal--2" aria-hidden="true"></span>
+  {%- if count == 0 -%}
+    <div class="pb__empty page-width">
+      <h1 class="pb__title">{{ 'slideshow.empty_title' | t }}</h1>
+      <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'slideshow.shop_all' | t }}</a>
+    </div>
+  {%- else -%}
+  <div class="pb__track page-width" data-jx-slideshow{% if s.autoplay and count > 1 %} data-jx-autoplay="{{ s.speed | times: 1000 }}"{% endif %}>
+    {%- for item in slides -%}
+      {%- liquid
+        if item.featured_image != blank
+          assign image = item.featured_image
+          assign title = item.title
+          assign text = item.description | strip_html | truncatewords: 14
+          assign url = item.url
+          assign label = 'slideshow.view_product' | t
+          assign price = item.price
+        else
+          assign image = item.image | default: item.product.featured_image
+          assign title = item.title | default: item.product.title
+          assign text = item.text
+          assign url = item.url | default: item.product.url
+          assign label = item.button_label | default: s.button_label
+          if label == blank
+            assign label = 'slideshow.discover' | t
+          endif
+          assign price = item.product.price
+        endif
+        assign words = title | split: ' '
+      -%}
+      <article class="pb__slide" data-jx-slide{% if forloop.first %} data-active{% endif %} aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ count }}"{{ item.attributes }}>
+        {%- capture heading -%}
+          {%- for w in words -%}<span class="pb__word" style="--i: {{ forloop.index0 }}">{{ w }}</span>{% unless forloop.last %} {% endunless %}{%- endfor -%}
+        {%- endcapture -%}
+        {%- if forloop.first -%}<h1 class="pb__title">{{ heading }}</h1>{%- else -%}<h2 class="pb__title">{{ heading }}</h2>{%- endif -%}
+        <div class="pb__stage">
+          <span class="pb__blob" aria-hidden="true"></span>
+          {%- if image != blank -%}
+            <img class="pb__img" src="{{ image | image_url }}" alt="{{ title | escape }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+          {%- endif -%}
+          {%- if price -%}<span class="pb__price">{{ price | money }}</span>{%- endif -%}
+        </div>
+        {%- if text != blank -%}<p class="pb__body">{{ text }}</p>{%- endif -%}
+        {%- if url != blank -%}<a class="button pb__cta" href="{{ url }}">{{ label }}</a>{%- endif -%}
+      </article>
+    {%- endfor -%}
+    {%- if count > 1 -%}
+      <div class="pb__nav">
+        <button class="pb__arrow" type="button" data-jx-slide-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow-left', size: 16 %}</button>
+        <span class="pb__dots" aria-hidden="true">{%- for i in (1..count) -%}<i></i>{%- endfor -%}</span>
+        <button class="pb__arrow" type="button" data-jx-slide-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow-right', size: 16 %}</button>
+      </div>
+    {%- endif -%}
+  </div>
+  {%- endif -%}
+  {%- if s.curve -%}
+    <svg class="pb__curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 180 130, 420 10, 720 60 C 1020 110, 1260 20, 1440 64 L1440 120 L0 120 Z"/></svg>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.petal_bloom.name",
+  "class": "section-pb",
+  "jx_category": "hero",
+  "blocks": [{ "type": "slide-item" }],
+  "settings": [
+    { "type": "store_items", "id": "items", "source": "slides", "item_block": "slide-item", "label": "t:sections.slideshow.slides" },
+    { "type": "text", "id": "button_label", "label": "t:sections.slideshow.button_label" },
+    { "type": "checkbox", "id": "autoplay", "label": "t:sections.slideshow.autoplay", "default": true },
+    { "type": "range", "id": "speed", "label": "t:sections.slideshow.speed", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 6 },
+    { "type": "range", "id": "fill", "label": "t:sections.dune_hero.fill", "min": 0, "max": 6, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "curve", "label": "t:sections.wave.label", "default": true }
+  ],
+  "presets": [{ "name": "t:sections.petal_bloom.name" }]
+}
+{% endschema %}
