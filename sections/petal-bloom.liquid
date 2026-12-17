@@ -49,9 +49,9 @@
       -%}
       <article class="pb__slide" data-jx-slide{% if forloop.first %} data-active{% endif %} aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ count }}"{{ item.attributes }}>
         {%- capture heading -%}
-          {%- for w in words -%}<span class="pb__word" style="--i: {{ forloop.index0 }}">{{ w }}</span>{% unless forloop.last %} {% endunless %}{%- endfor -%}
+          {%- for w in words -%}<span class="pb__word" style="--i: {{ forloop.index0 }}">{{ w }}</span>{% unless forloop.last %}&#32;{% endunless %}{%- endfor -%}
         {%- endcapture -%}
-        {%- if forloop.first -%}<h1 class="pb__title">{{ heading }}</h1>{%- else -%}<h2 class="pb__title">{{ heading }}</h2>{%- endif -%}
+        {%- if forloop.first -%}<h1 class="pb__title" dir="auto">{{ heading }}</h1>{%- else -%}<h2 class="pb__title" dir="auto">{{ heading }}</h2>{%- endif -%}
         <div class="pb__stage">
           <span class="pb__blob" aria-hidden="true"></span>
           {%- if image != blank -%}

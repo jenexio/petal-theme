@@ -38,7 +38,7 @@
                 <img src="{{ product.featured_image | image_url }}" alt="" loading="lazy">
               {%- endif -%}
               <span class="ps__disc" aria-hidden="true"></span>
-              {%- if product.compare_at_price > product.price -%}<span class="ps__tag">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
+              {%- if product.compare_at_price > product.price -%}<span class="ps__tag" dir="ltr">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
               {%- unless product.available -%}<span class="ps__tag ps__tag--off">{{ 'product.sold_out' | t }}</span>{%- endunless -%}
             </span>
             <span class="ps__name">{{ product.title }}</span>
