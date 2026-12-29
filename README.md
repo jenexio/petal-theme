@@ -3,8 +3,8 @@
 <p align="center"><em>Powder rose with soft blobs: a slider that blooms out of a blur, products standing on pastel circles and curved bands. For beauty, skincare, perfume and gifts.</em></p>
 
 <p align="center">
-  <a href="https://github.com/jenexio/petal-theme/releases/latest/download/petal-theme-1.3.0.zip"><img alt="Download" src="https://img.shields.io/badge/download-petal--theme--1.3.0.zip-b9506f?style=flat-square"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.3.0-3a2730?style=flat-square">
+  <a href="https://github.com/jenexio/petal-theme/releases/latest/download/petal-theme-1.4.0.zip"><img alt="Download" src="https://img.shields.io/badge/download-petal--theme--1.4.0.zip-b9506f?style=flat-square"></a>
+  <img alt="Version" src="https://img.shields.io/badge/version-1.4.0-3a2730?style=flat-square">
   <img alt="Languages" src="https://img.shields.io/badge/languages-FR%20%C2%B7%20EN%20%C2%B7%20AR-3a2730?style=flat-square">
   <img alt="Licence" src="https://img.shields.io/badge/licence-MIT-3a2730?style=flat-square">
 </p>
@@ -45,15 +45,16 @@ The slider takes the store's slides (Marketing → Slides). When there are fewer
 
 ## Every other page
 
-- **Product:** one large picture on top and the words centred below; gallery with zoom, option swatches, price per option, quantity, « Buy now » and « Order on WhatsApp ».
-- **Category, search and cart:** product grid, result count, quantities and totals worked out by the server.
+- **Product:** one large picture on top and the words centred below; gallery with zoom, option swatches, price and stock left per option, quantity, « Buy now » and « Order on WhatsApp ».
+- **Category and search:** product grid, result count, « Sort by » and a price range; the new list comes in place, without a new page.
+- **Cart:** a panel at the side of the page and a full page, quantities and totals worked out by the server.
 - **About, contact and « page not found ».**
 - **Forms:** contact and newsletter are checked in the browser before sending and again on the server; each field shows its own message.
 - **Languages:** French, English and Arabic, the whole layout mirrored for Arabic.
 
 ## Install
 
-1. Download [`petal-theme-1.3.0.zip`](https://github.com/jenexio/petal-theme/releases/latest/download/petal-theme-1.3.0.zip).
+1. Download [`petal-theme-1.4.0.zip`](https://github.com/jenexio/petal-theme/releases/latest/download/petal-theme-1.4.0.zip).
 2. In Jenexio: **Online store → Themes → Add a theme → Import a zip**.
 3. Open **Personnaliser** to set the colours, fonts and sections, then **Publish**.
 
@@ -74,6 +75,13 @@ templates/   which sections each page shows
 Edit them in Jenexio's code editor, or here, then zip these folders and import the zip again.
 
 ## Changes
+
+**1.4.0**
+
+- The shop, category and search pages have « Sort by » and a price range. The new list comes in place, without a new page; each of the two can be hidden in « Customize ».
+- « Only 3 left » is said of the options chosen (size, colour…), and the quantity stops at what is left of them.
+- « You may also like » shows the other products of the category again: it stayed empty for a product that has a category.
+- On a dark background the store’s logo stays readable: in white when it is see-through, on a light plate when the picture has a background of its own.
 
 **1.3.0**
 
